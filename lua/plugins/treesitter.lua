@@ -1,19 +1,9 @@
 return {
-  "nvim-treesitter/nvim-treesitter",
-  build = ":TSUpdate",
+  "romus204/tree-sitter-manager.nvim",
+  dependencies = {}, -- tree-sitter CLI must be installed system-wide
   config = function()
-    local treesitter = require("nvim-treesitter.configs")
-
-    -- configuration de treesitter
-    treesitter.setup({
-      -- activation de la coloration syntaxique
-      highlight = {
-        enable = true,
-      },
-      -- activation de l'indentation améliorée
-      indent = { enable = true },
-
-      -- langages installés et configurés
+    require("tree-sitter-manager").setup({
+      -- Default Options
       ensure_installed = {
         "bash",
         "dockerfile",
@@ -30,18 +20,11 @@ return {
         "typescript",
         "vim",
         "yaml",
-      },
-      -- lorse de l'appui sur <Ctrl-space> sélectionne le bloc
-      -- courant spécifique au langage de programmation
-      incremental_selection = {
-        enable = true,
-        keymaps = {
-          init_selection = "<C-space>",
-          node_incremental = "<C-space>",
-          scope_incremental = false,
-          node_decremental = "<bs>",
-        },
-      },
+      }, -- list of parsers to install at the start of a neovim session. If set to "all", install all parsers.
+      -- border = nil, -- border style for the window (e.g. "rounded", "single"), if nil, use the default border style defined by 'vim.o.winborder'. See :h 'winborder' for more info.
+      auto_install = true, -- if enabled, install missing parsers when editing a new file
+      highlight = true, -- treesitter highlighting is enabled by default
+      -- languages = {}, -- override or add new parser sources
     })
   end,
 }

@@ -10,4 +10,4 @@ If you don’t want to override your current `neovim` configuration, you can clo
 
 And then start `nvim` with this configuration:
 
-    NVIM_APPNAME=nvim-from-scratch nvim
+    NVIM_APPNAME=neovim-from-scratch nvim
