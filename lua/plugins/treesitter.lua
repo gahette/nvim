@@ -1,9 +1,9 @@
 return {
   "romus204/tree-sitter-manager.nvim",
-  dependencies = {}, -- tree-sitter CLI must be installed system-wide
+  dependencies = {}, -- La ligne de commande tree-sitter doit être installée sur votre système
   config = function()
     require("tree-sitter-manager").setup({
-      -- Default Options
+      -- Options par défaut
       ensure_installed = {
         "bash",
         "dockerfile",
@@ -20,11 +20,8 @@ return {
         "typescript",
         "vim",
         "yaml",
-      }, -- list of parsers to install at the start of a neovim session. If set to "all", install all parsers.
-      -- border = nil, -- border style for the window (e.g. "rounded", "single"), if nil, use the default border style defined by 'vim.o.winborder'. See :h 'winborder' for more info.
-      auto_install = true, -- if enabled, install missing parsers when editing a new file
-      highlight = true, -- treesitter highlighting is enabled by default
-      -- languages = {}, -- override or add new parser sources
+      }, -- la liste de tous les parsers à installer au démarrage de la session neovim. La valeur "all", installe tous les parsers.
+      auto_install = true, -- installe les parsers manquant lors de l’édition d’un fichier
     })
   end,
 }
