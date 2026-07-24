@@ -1,42 +1,69 @@
--- On définit notre touche leader sur espace
 vim.g.mapleader = " "
 
--- Raccourci pour la fonction set
+-- Shorten function name
 local keymap = vim.keymap.set
 
--- on utilise ;; pour sortir du monde insertion
-keymap("i", ";;", "<ESC>", { desc = "Sortir du mode insertion avec ;;" })
+-- Silent keymap option
+local opts = { silent = true }
 
--- on efface le surlignage de la recherche
-keymap("n", "<leader>nh", ":nohl<CR>", { desc = "Effacer le surlignage de la recherche" })
+keymap("n", "+", "gj", opts)
+keymap("n", "-", "gk", opts)
 
--- I déplace le texte sélectionné vers le haut en mode visuel (activé avec v)
-keymap("v", "<S-i>", ":m .-2<CR>==", { desc = "Déplace le texte sélectionné vers le haut en mode visuel" })
--- K déplace le texte sélectionné vers le bas en mode visuel (activé avec v)
-keymap("v", "<S-k>", ":m .+1<CR>==", { desc = "Déplace le texte sélectionné vers le bas en mode visuel" })
+-- When wrap is on, move visible line per visible line
+keymap("n", "j", "gj", opts)
+keymap("n", "k", "gk", opts)
+keymap("n", "0", "g0", opts)
+keymap("n", "$", "g$", opts)
 
--- I déplace le texte sélectionné vers le haut en mode visuel bloc (activé avec V)
-keymap(
-	"x",
-	"<S-i>",
-	":move '<-2<CR>gv-gv",
-	{ desc = "Déplace le texte sélectionné vers le haut en mode visuel bloc" }
-)
--- K déplace le texte sélectionné vers le bas en mode visuel (activé avec V)
-keymap(
-	"x",
-	"<S-k>",
-	":move '>+1<CR>gv-gv",
-	{ desc = "Déplace le texte sélectionné vers le bas en mode visuel bloc" }
-)
+-- Redo
+keymap("n", "U", "<C-R>", { silent = true, desc = "Redo" })
 
--- Changement de fenêtre avec Ctrl + déplacement uniquement au lieu de Ctrl-w + déplacement
-keymap("n", "<C-h>", "<C-w>h", { desc = "Déplace le curseur dans la fenêtre de gauche" })
-keymap("n", "<C-j>", "<C-w>j", { desc = "Déplace le curseur dans la fenêtre du bas" })
-keymap("n", "<C-k>", "<C-w>k", { desc = "Déplace le curseur dans la fenêtre du haut" })
-keymap("n", "<C-l>", "<C-w>l", { desc = "Déplace le curseur dans la fenêtre droite" })
+-- Easier window navigation
+-- Ctrl+g is unused by default https://linux-note.com/vim-raccourcis-clavier/
+keymap("n", "<C-g>", "<C-w>w", opts)
 
+keymap("n", "<leader>e", ":NvimTreeFindFileToggle<cr>", opts)
+keymap("n", "<leader>cd", ":cd %:p:h<CR>:pwd<CR>", opts)
 
--- Navigation entre les buffers
-keymap("n", "<S-l>", ":bnext<CR>", opts)
-keymap("n", "<S-h>", ":bprevious<CR>", opts)
+-- Resize with arrows
+keymap("n", "<C-Up>", ":resize +2<CR>", opts)
+keymap("n", "<C-Down>", ":resize -2<CR>", opts)
+keymap("n", "<C-Left>", ":vertical resize +2<CR>", opts)
+keymap("n", "<C-Right>", ":vertical resize -2<CR>", opts)
+
+-- Navigate buffers
+-- <S-r> means capital R (Shift + R)
+-- Ergol mapping
+keymap("n", "<C-i>", ":bnext<CR>", opts)
+keymap("n", "<C-l>", ":bprevious<CR>", opts)
+
+-- Clear highlights
+keymap("n", "<leader>h", "<cmd>nohl<CR>", opts)
+
+-- Close buffers
+keymap("n", "<S-q>", ":Bdelete<CR>", opts)
+
+-- Better paste (keep the original copy content when replacing
+-- in visual mode, instead of copying the replaced content)
+keymap("v", "p", '"_dP', opts)
+
+-- Visual --
+-- Stay in indent mode
+keymap("v", "<", "<gv", opts)
+keymap("v", ">", ">gv", opts)
+
+-- Move text up and down with S and D in visual mode
+keymap("v", "<S-r>", ":m .-2<CR>==", opts)
+keymap("v", "<S-t>", ":m .+1<CR>==", opts)
+
+-- Move text up and down with S and D in visual block mode
+keymap("x", "<S-r>", ":move '>+1<CR>gv-gv", opts)
+keymap("x", "<S-t>", ":move '<-2<CR>gv-gv", opts)
+
+-- Move text up and down with JK (TS bépo) in visual block mode
+keymap("x", "J", ":move '>+1<CR>gv-gv", opts)
+keymap("x", "K", ":move '<-2<CR>gv-gv", opts)
+
+keymap("n", "<leader>i", function()
+  vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = 0 }), { bufnr = 0 })
+end)

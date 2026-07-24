@@ -1,46 +1,46 @@
-local opt = vim.opt -- raccourci pour un peu plus de concision
+local opt = vim.opt -- for conciseness
 
--- numéros de ligne
-opt.relativenumber = true -- affichage des numéros de ligne relatives à la position actuelle du curseur
-opt.number = true -- affiche le numéro absolu de la ligne active lorsque que relativenumber est activé
+-- line numbers
+-- opt.relativenumber = true -- show relative line numbers
+opt.number = true -- shows absolute line number on cursor line (when relative number is on)
 
 -- tabs & indentation
-opt.tabstop = 2 -- 2 espaces pour les tabulations
-opt.shiftwidth = 2 -- 2 espaces pour la taille des indentations
-opt.expandtab = true -- change les tabulations en espaces (don't feed the troll please ;) )
-opt.autoindent = true -- on garde l'indentation actuelle à la prochaine ligne
+opt.tabstop = 2 -- 2 spaces for tabs (prettier default)
+opt.shiftwidth = 2 -- 2 spaces for indent width
+opt.expandtab = true -- expand tab to spaces
+opt.autoindent = true -- copy indent from current line when starting new one
 
--- recherche
-opt.ignorecase = true -- ignore la casse quand on recherche
-opt.smartcase = true -- sauf quand on fait une recherche avec des majuscules, on rebascule en sensible à la casse
-opt.hlsearch = true -- surlignage de toutes les occurences de la recherche en cours
+-- search settings
+opt.ignorecase = true -- ignore case when searching
+opt.smartcase = true -- if you include mixed case in your search, assumes you want case-sensitive
+opt.hlsearch = true -- highlight all matches on previous search pattern
 
--- ligne du curseur
-opt.cursorline = true -- surlignage de la ligne active
+-- cursor line
+opt.cursorline = true -- highlight the current cursor line
 
--- apparence
+-- appearance
 
--- termguicolors est nécessaire pour que les thèmes modernes fonctionnent
+-- turn on termguicolors for nightfly colorscheme to work
 opt.termguicolors = true
-opt.background = "dark" -- dark ou light en fonction de votre préférence
-opt.signcolumn = "yes" -- affiche une colonne en plus à gauche pour afficher les signes (évite de décaler le texte)
+opt.background = "dark" -- colorschemes that can be light or dark will be made dark
+opt.signcolumn = "yes" -- show sign column so that text doesn't shift
 
--- retour
-opt.backspace = "indent,eol,start" -- on autorise l'utilisation de retour quand on indente, à la fin de ligne ou au début
+-- backspace
+opt.backspace = "indent,eol,start" -- allow backspace on indent, end of line or insert mode start position
 
--- presse papier
-opt.clipboard = "unnamedplus" -- on utilise le presse papier du système par défaut
+-- clipboard
+opt.clipboard = "unnamedplus" -- use system clipboard as default register
 
--- split des fenêtres
-opt.splitright = true -- le split vertical d'une fenêtre s'affiche à droite
-opt.splitbelow = true -- le split horizontal d'une fenêtre s'affiche en bas
+-- split windows
+opt.splitright = true -- split vertical window to the right
+opt.splitbelow = true -- split horizontal window to the bottom
 
-opt.swapfile = false -- on supprime le pénible fichier de swap
+-- turn off swapfile
+opt.swapfile = false
 
-opt.undofile = true -- on autorise l'undo à l'infini (même quand on revient sur un fichier qu'on avait fermé)
+opt.undofile = true -- enable persistent undo
 
-opt.iskeyword:append("-") -- on traite les mots avec des - comme un seul mot
+opt.iskeyword:append("-") -- treats words with `-` as single words
 
--- affichage des caractères spéciaux
 opt.list = true
 opt.listchars:append({ nbsp = "␣", trail = "•", precedes = "«", extends = "»", tab = "> " })
