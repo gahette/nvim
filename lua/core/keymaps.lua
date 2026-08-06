@@ -40,9 +40,6 @@ keymap("n", "<C-l>", ":bprevious<CR>", opts)
 -- Clear highlights
 keymap("n", "<leader>h", "<cmd>nohl<CR>", opts)
 
--- Close buffers
-keymap("n", "<S-q>", ":Bdelete<CR>", opts)
-
 -- Better paste (keep the original copy content when replacing
 -- in visual mode, instead of copying the replaced content)
 keymap("v", "p", '"_dP', opts)
