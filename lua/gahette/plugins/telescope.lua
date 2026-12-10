@@ -1,7 +1,7 @@
 vim.pack.add({
 	{
 		src = "https://github.com/nvim-telescope/telescope.nvim",
-		branch = "master",
+		version = "master",
 	},
 	{ src = "https://github.com/nvim-telescope/telescope-fzf-native.nvim" },
 	{ src = "https://github.com/andrew-george/telescope-themes" },

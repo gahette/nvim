@@ -42,7 +42,6 @@ require("lazydev").setup({
 --
 -- Volontairement absents :
 --   * auto-session  : plugin non installé, à activer explicitement
---   * harpoon       : fichier vide
 --   * nvim-tree     : désactivé (remplacé par oil + mini.files)
 --   * surround      : désactivé au profit de mini.surround
 
@@ -57,6 +56,7 @@ local modules = {
 	"lsp.mason",
 	"lsp.lspconfig",
 	"telescope",
+	"harpoon",
 	"gitworktree",
 	"gitstuff",
 	"debugging",

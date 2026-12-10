@@ -283,20 +283,6 @@ vim.lsp.config("emmet_language_server", {
 	},
 })
 
-vim.lsp.config("emmet_ls", {
-	filetypes = {
-		"html",
-		"htmlangular",
-		"typescriptreact",
-		"javascriptreact",
-		"css",
-		"sass",
-		"scss",
-		"less",
-		"svelte",
-	},
-})
-
 -- =========================================================
 -- TYPESCRIPT / JAVASCRIPT
 -- =========================================================
@@ -410,7 +396,6 @@ vim.lsp.enable({
 	"html",
 	"cssls",
 	"emmet_language_server",
-	"emmet_ls",
 	"ts_ls",
 	"gopls",
 	"astro",

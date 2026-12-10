@@ -55,7 +55,6 @@ mason_lspconfig.setup({
 		"gopls",
 
 		-- Emmet
-		"emmet_ls",
 		"emmet_language_server",
 
 		-- Markdown
