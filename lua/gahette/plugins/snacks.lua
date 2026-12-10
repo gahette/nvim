@@ -1,0 +1,339 @@
+-- =========================================================
+-- SNACKS.NVIM
+-- =========================================================
+
+vim.pack.add({
+	{ src = "https://github.com/folke/snacks.nvim" },
+})
+
+vim.cmd.packadd("snacks.nvim")
+
+require("snacks").setup({
+
+	-- =====================================================
+	-- STYLES
+	-- =====================================================
+
+	styles = {
+		input = {
+			keys = {
+				n_esc = {
+					"<C-c>",
+					{ "cmp_close", "cancel" },
+					mode = "n",
+					expr = true,
+				},
+				i_esc = {
+					"<C-c>",
+					{ "cmp_close", "stopinsert" },
+					mode = "i",
+					expr = true,
+				},
+			},
+		},
+	},
+
+	-- =====================================================
+	-- MODULES
+	-- =====================================================
+
+	input = {
+		enabled = true,
+	},
+
+	quickfile = {
+		enabled = true,
+		exclude = { "latex" },
+	},
+
+	-- =====================================================
+	-- PICKER
+	-- =====================================================
+
+	picker = {
+		enabled = true,
+
+		matchers = {
+			frecency = true,
+			cwd_bonus = false,
+		},
+
+		exclude = {
+			".git",
+			"node_modules",
+			"dist",
+			"build",
+		},
+
+		formatters = {
+			file = {
+				filename_first = true,
+				filename_only = false,
+				icon_width = 2,
+			},
+		},
+
+		layout = {
+			-- default, ivy, ivy-split, telescope, vscode,
+			-- select, sidebar
+			preset = "telescope",
+			cycle = false,
+		},
+
+		layouts = {
+			select = {
+				preview = false,
+				layout = {
+					backdrop = false,
+					width = 0.6,
+					min_width = 80,
+					height = 0.4,
+					min_height = 10,
+					box = "vertical",
+					border = "rounded",
+					title = "{title}",
+					title_pos = "center",
+					{ win = "input", height = 1, border = "bottom" },
+					{ win = "list", border = "none" },
+					{
+						win = "preview",
+						title = "{preview}",
+						width = 0.6,
+						height = 0.4,
+						border = "top",
+					},
+				},
+			},
+
+			telescope = {
+				reverse = true,
+				layout = {
+					box = "horizontal",
+					backdrop = false,
+					width = 0.8,
+					height = 0.9,
+					border = "none",
+					{
+						box = "vertical",
+						{
+							win = "list",
+							title = " Results ",
+							title_pos = "center",
+							border = "rounded",
+						},
+						{
+							win = "input",
+							height = 1,
+							border = "rounded",
+							title = "{title} {live} {flags}",
+							title_pos = "center",
+						},
+					},
+					{
+						win = "preview",
+						title = "{preview:Preview}",
+						width = 0.50,
+						border = "rounded",
+						title_pos = "center",
+					},
+				},
+			},
+
+			ivy = {
+				layout = {
+					box = "vertical",
+					backdrop = false,
+					width = 0,
+					height = 0.4,
+					position = "bottom",
+					border = "top",
+					title = " {title} {live} {flags}",
+					title_pos = "left",
+					{ win = "input", height = 1, border = "bottom" },
+					{
+						box = "horizontal",
+						{ win = "list", border = "none" },
+						{
+							win = "preview",
+							title = "{preview}",
+							width = 0.5,
+							border = "left",
+						},
+					},
+				},
+			},
+		},
+	},
+
+	-- =====================================================
+	-- IMAGE
+	-- =====================================================
+
+	image = {
+		enabled = function()
+			return vim.bo.filetype == "markdown"
+		end,
+
+		doc = {
+			float = false,
+			inline = false,
+			max_width = 50,
+			max_height = 30,
+			wo = {
+				wrap = false,
+			},
+		},
+
+		convert = {
+			notify = true,
+			command = "magick",
+		},
+
+		img_dirs = {
+			"img",
+			"images",
+			"assets",
+			"static",
+			"public",
+			"media",
+			"attachments",
+			"Archives/All-Vault-Images/",
+			"~/Library",
+			"~/Downloads",
+		},
+	},
+
+	-- =====================================================
+	-- DASHBOARD
+	-- =====================================================
+
+	dashboard = {
+		enabled = true,
+
+		sections = {
+			{ section = "header" },
+			{ section = "keys", gap = 1, padding = 1 },
+			{
+				section = "terminal",
+				cmd = "ascii-image-converter ~/Pictures/sangoku.jpg -C -c",
+				random = 15,
+				pane = 2,
+				indent = 15,
+				height = 50,
+			},
+		},
+	},
+})
+
+-- =========================================================
+-- KEYMAPS
+-- =========================================================
+
+-- LazyGit
+vim.keymap.set("n", "<leader>lg", function()
+	require("snacks").lazygit()
+end, {
+	desc = "Lazygit",
+})
+
+vim.keymap.set("n", "<leader>gl", function()
+	require("snacks").lazygit.log()
+end, {
+	desc = "Lazygit Logs",
+})
+
+-- Other utilities
+vim.keymap.set("n", "<leader>rN", function()
+	require("snacks").rename.rename_file()
+end, {
+	desc = "Fast Rename Current File",
+})
+
+vim.keymap.set("n", "<leader>dB", function()
+	require("snacks").bufdelete()
+end, {
+	desc = "Delete or Close Buffer (Confirm)",
+})
+
+-- =====================================================
+-- SNACKS PICKER
+-- =====================================================
+
+vim.keymap.set("n", "<leader>pc", function()
+	require("snacks").picker.files({
+		cwd = vim.fn.stdpath("config") .. "/lua",
+	})
+end, {
+	desc = "Find Config File",
+})
+
+vim.keymap.set("n", "<leader>ps", function()
+	require("snacks").picker.grep()
+end, {
+	desc = "Grep word",
+})
+
+vim.keymap.set({ "n", "x" }, "<leader>pws", function()
+	require("snacks").picker.grep_word()
+end, {
+	desc = "Search Visual selection or Word",
+})
+
+vim.keymap.set("n", "<leader>pk", function()
+	require("snacks").picker.keymaps({
+		layout = "ivy",
+	})
+end, {
+	desc = "Search Keymaps (Snacks Picker)",
+})
+
+-- =====================================================
+-- GIT
+-- =====================================================
+
+vim.keymap.set("n", "<leader>gbr", function()
+	require("snacks").picker.git_branches({
+		layout = "select",
+	})
+end, {
+	desc = "Pick and Switch Git Branches",
+})
+
+-- =====================================================
+-- OTHER UTILITIES
+-- =====================================================
+
+vim.keymap.set("n", "<leader>th", function()
+	require("snacks").picker.colorschemes({
+		layout = "ivy",
+	})
+end, {
+	desc = "Pick Color Schemes",
+})
+
+vim.keymap.set("n", "<leader>vh", function()
+	require("snacks").picker.help()
+end, {
+	desc = "Help Pages",
+})
+
+-- =====================================================
+-- TODO COMMENTS
+-- =====================================================
+
+-- todo-comments.nvim doit être installé séparément.
+-- Cette configuration ne le déclare pas une deuxième fois.
+
+vim.keymap.set("n", "<leader>pt", function()
+	require("snacks").picker.todo_comments()
+end, {
+	desc = "All TODO comments",
+})
+
+vim.keymap.set("n", "<leader>pT", function()
+	require("snacks").picker.todo_comments({
+		keywords = { "TODO", "FORGETNOT", "FIXME" },
+	})
+end, {
+	desc = "Main TODO comments",
+})
