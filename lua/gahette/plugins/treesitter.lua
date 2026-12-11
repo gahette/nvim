@@ -13,6 +13,9 @@ vim.cmd.packadd("nvim-ts-autotag")
 local treesitter = require("nvim-treesitter")
 
 -- Installation des parsers
+-- `norg` n'est plus distribué par nvim-treesitter (grammaire maintenue par
+-- Neorg). Le parser utilisé par Snacks.image est compilé manuellement dans
+-- `~/.local/share/nvim/site/parser/norg.so`.
 treesitter.install({
 	"json",
 	"javascript",
@@ -27,6 +30,10 @@ treesitter.install({
 	"prisma",
 	"markdown",
 	"markdown_inline",
+	"latex",
+	"scss",
+	"typst",
+	"vue",
 	"svelte",
 	"graphql",
 	"bash",

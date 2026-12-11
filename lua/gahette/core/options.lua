@@ -1,4 +1,30 @@
 -- =========================================================
+-- COMPATIBILITÉ
+-- =========================================================
+
+-- nvim-colorizer.lua appelle encore `vim.tbl_flatten`, déprécié depuis
+-- Neovim 0.12. On fournit l'implémentation équivalente pour éviter le
+-- warning de dépréciation sans modifier le plugin.
+local function tbl_flatten(t)
+	local result = {}
+	local function flatten(value)
+		local n = #value
+		for i = 1, n do
+			local v = value[i]
+			if type(v) == "table" then
+				flatten(v)
+			elseif v then
+				result[#result + 1] = v
+			end
+		end
+	end
+	flatten(t)
+	return result
+end
+
+vim.tbl_flatten = tbl_flatten
+
+-- =========================================================
 -- NETRW (désactivé, remplacé par Oil.nvim)
 -- =========================================================
 

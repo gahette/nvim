@@ -174,6 +174,14 @@ require("snacks").setup({
 			return vim.bo.filetype == "markdown"
 		end,
 
+		-- Le rendu mathématique des fichiers Markdown est assuré par
+		-- render-markdown.nvim (utftex / latex2text). On le désactive ici
+		-- pour éviter un double rendu et le conflit signalé par
+		-- `:checkhealth render-markdown`.
+		math = {
+			enabled = false,
+		},
+
 		doc = {
 			float = false,
 			inline = false,
@@ -224,6 +232,18 @@ require("snacks").setup({
 		},
 	},
 })
+
+-- =========================================================
+-- HEADLESS
+-- =========================================================
+-- Snacks initialise ses modules UI (dashboard, input, picker) sur
+-- `UIEnter`. En headless cet événement n'est jamais émis, ce qui fait
+-- apparaître de faux négatifs dans `:checkhealth snacks` (notamment
+-- `vim.ui.input` / `vim.ui.select` non remplacés). On déclenche donc
+-- uniquement le groupe d'autocmds de Snacks.
+if #vim.api.nvim_list_uis() == 0 then
+	vim.api.nvim_exec_autocmds("UIEnter", { group = "snacks" })
+end
 
 -- =========================================================
 -- KEYMAPS
