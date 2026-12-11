@@ -315,6 +315,14 @@ vim.lsp.config("ts_ls", {
 -- =========================================================
 
 vim.lsp.config("gopls", {
+	-- `gotmpl` est proposé par nvim-lspconfig mais reste un filetype inconnu
+	-- de Neovim (aucune détection de fichier `.gotmpl`), d'où un warning dans
+	-- `:checkhealth vim.lsp`.
+	filetypes = {
+		"go",
+		"gomod",
+		"gowork",
+	},
 	settings = {
 		gopls = {
 			analyses = {
@@ -384,6 +392,17 @@ vim.lsp.config("tailwindcss", {
 		userLanguages = {
 			astro = "html",
 		},
+	},
+})
+
+-- =========================================================
+-- MARKDOWN
+-- =========================================================
+
+vim.lsp.config("marksman", {
+	-- `markdown.mdx` n'est pas un filetype connu de Neovim (voir gopls).
+	filetypes = {
+		"markdown",
 	},
 })
 

@@ -24,6 +24,13 @@ end
 
 vim.tbl_flatten = tbl_flatten
 
+-- LuaSnip 2.5.0 utilise encore `vim.F.if_nil`, déprécié depuis Neovim 0.13.
+-- On pointe vers son remplaçant officiel pour éviter le warning sans modifier
+-- le plugin. `vim.nonnil` n'existe pas encore sur Neovim 0.12.
+if vim.nonnil then
+	vim.F.if_nil = vim.nonnil
+end
+
 -- =========================================================
 -- NETRW (désactivé, remplacé par Oil.nvim)
 -- =========================================================
