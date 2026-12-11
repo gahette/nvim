@@ -35,6 +35,7 @@ treesitter.install({
 	"dockerfile",
 	"gitignore",
 	"query",
+	"regex",
 	"vimdoc",
 	"c",
 	"java",

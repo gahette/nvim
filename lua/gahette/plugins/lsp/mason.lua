@@ -72,6 +72,9 @@ mason_tool_installer.setup({
 		"prettier",
 		"stylua",
 		"isort",
+		"shfmt",
+		"mdformat",
+		"markdown-toc",
 
 		-- Linters
 		"pylint",

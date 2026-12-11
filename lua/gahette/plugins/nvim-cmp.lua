@@ -10,7 +10,7 @@ vim.pack.add({
     { src = "https://github.com/f3fora/cmp-spell" },
     {
         src = "https://github.com/L3MON4D3/LuaSnip",
-        version = "v2.*",
+        version = vim.version.range("v2.*"),
     },
     { src = "https://github.com/saadparwaiz1/cmp_luasnip" },
     { src = "https://github.com/rafamadriz/friendly-snippets" },

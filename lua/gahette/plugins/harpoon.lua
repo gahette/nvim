@@ -20,9 +20,8 @@ vim.cmd.packadd("harpoon")
 local harpoon = require("harpoon")
 
 harpoon:setup({
-	global_settings = {
+	settings = {
 		save_on_toggle = true,
-		save_on_change = true,
 	},
 })
 
