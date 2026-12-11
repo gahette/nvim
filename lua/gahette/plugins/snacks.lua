@@ -8,6 +8,14 @@ vim.pack.add({
 
 vim.cmd.packadd("snacks.nvim")
 
+-- Ghostty implémente le protocole Kitty Graphics. Snacks le détecte via une
+-- requête XTVERSION qui peut échouer en headless, dans tmux ou selon la
+-- configuration du terminal. On force la détection quand on est bien dans
+-- Ghostty pour éviter les faux négatifs de `:checkhealth snacks`.
+if vim.env.TERM_PROGRAM == "ghostty" then
+	vim.env.SNACKS_GHOSTTY = "1"
+end
+
 require("snacks").setup({
 
 	-- =====================================================
@@ -36,6 +44,10 @@ require("snacks").setup({
 	-- =====================================================
 	-- MODULES
 	-- =====================================================
+
+	bigfile = {
+		enabled = true,
+	},
 
 	input = {
 		enabled = true,
@@ -232,6 +244,20 @@ require("snacks").setup({
 		},
 	},
 })
+
+-- =========================================================
+-- HEALTH
+-- =========================================================
+-- Les notifications passent par nvim-notify (voir noice.lua) : le module
+-- `Snacks.notifier` est donc volontairement désactivé. Son healthcheck est
+-- prévu pour vérifier qu'il remplace `vim.notify` et signale dans ce cas une
+-- erreur trompeuse (`is not ready`). On retire uniquement ce contrôle.
+require("snacks.notifier").meta.health = false
+
+-- Modules volontairement laissés désactivés (ils apparaissent en `setup
+-- {disabled}` dans `:checkhealth snacks`) :
+-- - `explorer` : remplacé par Oil.nvim
+-- - `scope`, `scroll`, `statuscolumn`, `words` : non utilisés
 
 -- =========================================================
 -- HEADLESS
