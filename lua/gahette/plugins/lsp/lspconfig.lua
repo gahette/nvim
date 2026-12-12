@@ -388,9 +388,12 @@ vim.lsp.config("tailwindcss", {
 		"vue",
 		"astro",
 	},
-	init_options = {
-		userLanguages = {
-			astro = "html",
+	-- `init_options.userLanguages` est déprécié par le serveur Tailwind.
+	settings = {
+		tailwindCSS = {
+			includeLanguages = {
+				astro = "html",
+			},
 		},
 	},
 })
@@ -407,6 +410,16 @@ vim.lsp.config("marksman", {
 })
 
 -- =========================================================
+-- ANGULAR
+-- =========================================================
+
+vim.lsp.config("angularls", {
+	-- Sans projet Angular, `ngserver` démarrait sur chaque fichier
+	-- TypeScript/HTML avec un `root_dir` nil. On exige un vrai workspace.
+	workspace_required = true,
+})
+
+-- =========================================================
 -- ENABLE LSP SERVERS
 -- =========================================================
 
@@ -417,6 +430,7 @@ vim.lsp.enable({
 	"emmet_language_server",
 	"ts_ls",
 	"gopls",
+	"clangd",
 	"astro",
 	"angularls",
 	"tailwindcss",

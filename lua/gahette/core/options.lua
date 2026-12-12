@@ -2,9 +2,9 @@
 -- COMPATIBILITÉ
 -- =========================================================
 
--- nvim-colorizer.lua appelle encore `vim.tbl_flatten`, déprécié depuis
--- Neovim 0.12. On fournit l'implémentation équivalente pour éviter le
--- warning de dépréciation sans modifier le plugin.
+-- Plusieurs plugins (nvim-dap, lualine, nvim-autopairs…) appellent encore
+-- `vim.tbl_flatten`, déprécié depuis Neovim 0.12. On fournit l'implémentation
+-- équivalente pour éviter le warning de dépréciation sans modifier les plugins.
 local function tbl_flatten(t)
 	local result = {}
 	local function flatten(value)

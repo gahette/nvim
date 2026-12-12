@@ -54,6 +54,9 @@ mason_lspconfig.setup({
 		-- Go
 		"gopls",
 
+		-- C / C++
+		"clangd",
+
 		-- Emmet
 		"emmet_language_server",
 
@@ -80,7 +83,6 @@ mason_tool_installer.setup({
 		"pylint",
 
 		-- Language tools
-		"clangd",
 		"denols",
 	},
 

@@ -61,8 +61,8 @@ end, {
 	desc = "Find Connected Words under cursor",
 })
 
-vim.keymap.set("n", "<leader>ths", "<cmd>Telescope themes<CR>", {
+vim.keymap.set("n", "<leader>tS", "<cmd>Telescope themes<CR>", {
 	noremap = true,
 	silent = true,
-	desc = "Theme Switcher",
+	desc = "Theme Switcher (persist)",
 })

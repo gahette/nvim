@@ -119,6 +119,6 @@ vim.keymap.set("n", "<leader>pgf", function()
 	require("fff").find_in_git_root()
 end, { desc = "Find files in git root" })
 
-vim.keymap.set("n", "<leader>pcf", function()
+vim.keymap.set("n", "<leader>pF", function()
 	require("fff").find_files_in_dir(vim.fn.stdpath("config"))
-end, { desc = "Find files in specified path" })
+end, { desc = "Find files in config dir" })
